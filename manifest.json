@@ -1,26 +1,26 @@
 
 {
-  "name": "MZ SHAPE AI",
-  "short_name": "MZ SHAPE AI",
-  "description": "Seu assistente inteligente de treino e evolução corporal.",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#0b0b0c",
-  "theme_color": "#0b0b0c",
-  "icons": [
-    {
-      "src": "./assets/mz-iconi.png?v=2",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./assets/mz-iconi.png?v=2",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    }
-  ]
+"name": "MZ SHAPE AI",
+"short_name": "MZ SHAPE",
+"description": "Seu assistente inteligente de treino e evolução corporal.",
+"start_url": "./",
+"scope": "./",
+"display": "standalone",
+"orientation": "portrait",
+"background_color": "#0b0b0c",
+"theme_color": "#0b0b0c",
+"icons": [
+{
+"src": "./assets/mz-iconi.png",
+"sizes": "192x192",
+"type": "image/png",
+"purpose": "any"
+},
+{
+"src": "./assets/mz-iconi.png",
+"sizes": "512x512",
+"type": "image/png",
+"purpose": "any"
+}
+]
 }
