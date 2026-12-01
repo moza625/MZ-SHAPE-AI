@@ -7,13 +7,12 @@
   "theme_color": "#d4af37",
   "icons": [
   {
-    "src": "./assets/mz-iconi.png",
-    "sizes": "192x192",
+    "src": "./assets/mz-iconi.png?v=2",
     "type": "image/png"
   },
   {
     "src": "./assets/mz-iconi.png",
-    "sizes": "512x512",
+    "src": "./assets/mz-iconi.png?v=2",
     "type": "image/png"
   }
 ]
