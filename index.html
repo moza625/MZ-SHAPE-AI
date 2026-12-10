@@ -1,1 +1,329 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0c">
+<title>MZ SHAPE AI</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./assets/mz-iconi.png">
+<style>
+:root{--gold:#d4af37;--bg:#090909;--card:#171717;--panel:#222;--text:#f5f5f5;--muted:#aaa;--line:#343434}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:24px 14px;text-align:center;border-bottom:1px solid var(--gold);background:linear-gradient(180deg,#19160d,#090909)}
+header h1{color:var(--gold);margin:0;letter-spacing:2px;font-size:25px}
+header p{color:var(--muted);font-size:12px;letter-spacing:1px}
+nav{display:flex;overflow-x:auto;gap:7px;padding:11px;background:#111;position:sticky;top:0;z-index:20}
+button{background:var(--gold);color:#111;border:0;border-radius:7px;padding:11px 13px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+nav button{white-space:nowrap;background:#292929;color:#eee}
+nav button.active{background:var(--gold);color:#111}
+main{padding:14px;max-width:950px;margin:auto}
+.card{background:var(--card);padding:16px;border-radius:12px;margin-bottom:14px;border:1px solid var(--line)}
+h2,h3{color:var(--gold);margin-top:4px}
+label{display:block;color:#ddd;margin:12px 0 5px;font-size:14px}
+input,select,textarea{width:100%;padding:12px;border-radius:7px;border:1px solid #444;background:#222;color:white;font-size:15px}
+input[type=file]{padding:9px}
+.exercise{background:#242424;padding:13px;border-radius:9px;margin:10px 0;overflow-wrap:anywhere}
+.exercise strong{color:var(--gold)}
+.exercise small{color:#bbb}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row button{flex:1;min-width:120px}
+.secondary{background:#444;color:white}
+.danger{background:#8b2525;color:white}
+.hidden{display:none!important}
+.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat>div{background:#222;padding:15px;border-radius:9px}
+.stat strong{color:var(--gold);font-size:22px}
+footer{text-align:center;padding:24px;color:#777;font-size:12px}
+.preview{width:100%;max-height:360px;object-fit:contain;border-radius:10px;margin-top:12px;background:#111}
+.result{padding:14px;background:#202020;border-radius:10px;border-left:3px solid var(--gold);margin-top:13px;line-height:1.65;overflow-wrap:anywhere}
+.gold{color:var(--gold)}
+.muted{color:var(--muted);font-size:12px;line-height:1.5}
+.notice{padding:12px;border:1px solid #75601f;border-radius:9px;background:#211d10;color:#e8dba9;font-size:13px;line-height:1.5}
+.kpi{font-size:12px;color:#aaa}
+.barline{display:grid;grid-template-columns:76px 1fr 55px;gap:8px;align-items:center;margin:10px 0;font-size:12px}
+.bartrack{height:10px;background:#333;border-radius:10px;overflow:hidden}
+.barfill{height:100%;background:var(--gold);border-radius:10px}
+.chart{display:flex;align-items:flex-end;gap:8px;height:150px;padding:12px 4px 24px;border-bottom:1px solid #555;overflow-x:auto}
+.chart-col{min-width:34px;flex:1;text-align:center;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}
+.chart-bar{width:70%;min-width:14px;background:linear-gradient(180deg,#f0d77a,#9a7417);border-radius:5px 5px 0 0}
+.chart-label{font-size:10px;color:#aaa;white-space:nowrap}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.top-actions button{flex:1}
+hr{border:0;border-top:1px solid #333;margin:16px 0}
+@media(min-width:650px){.stat{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div id="mz-entrada" style="position:fixed;inset:0;background:#000;z-index:99999;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center">
+  <video autoplay muted loop playsinline style="width:100%;height:82%;object-fit:contain">
+    <source src="./assets/mz-interface-video-1.mp4" type="video/mp4">
+  </video>
+  <button id="entrarBtn" style="width:90%;padding:15px">ENTRAR NO MZ SHAPE AI</button>
+  <p class="muted">DISCIPLINA • EVOLUÇÃO • RESULTADOS</p>
+</div>
+
+<header>
+<h1>MZ SHAPE AI</h1>
+<p>TREINO • EVOLUÇÃO • INTELIGÊNCIA CORPORAL</p>
+<strong class="gold">SUA CENTRAL DE EVOLUÇÃO</strong>
+</header>
+<nav id="menu">
+<button class="active" data-tab="inicio" onclick="showTab('inicio',this)">Início</button>
+<button data-tab="treinos" onclick="showTab('treinos',this)">Treinos</button>
+<button data-tab="historico" onclick="showTab('historico',this)">Histórico</button>
+<button data-tab="evolucao" onclick="showTab('evolucao',this)">Evolução</button>
+<button data-tab="fotos" onclick="showTab('fotos',this)">Fotos</button>
+<button data-tab="ia" onclick="showTab('ia',this)">AI Body Scanner</button>
+<button data-tab="backup" onclick="showTab('backup',this)">Backup</button>
+</nav>
+
+<main>
+<div class="top-actions">
+<button class="secondary" onclick="voltarAba()">← Voltar</button>
+<button class="secondary" onclick="showTab('inicio')">⌂ Início</button>
+</div>
+
+<section id="inicio">
+<div class="card">
+<h2>Painel MZ SHAPE AI</h2>
+<p>Seu espaço pessoal de acompanhamento e evolução corporal.</p>
+<div class="stat">
+<div><span class="kpi">Treinos registrados</span><br><strong id="totalTreinos">0</strong></div>
+<div><span class="kpi">Peso mais recente</span><br><strong id="pesoAtual">--</strong></div>
+<div><span class="kpi">Medidas registradas</span><br><strong id="totalMedidas">0</strong></div>
+<div><span class="kpi">Análises salvas</span><br><strong id="totalAnalises">0</strong></div>
+</div>
+</div>
+<div class="card">
+<h3>Evolução do peso</h3>
+<div id="graficoPeso" class="chart"><p class="muted">Registre suas medidas para visualizar o gráfico.</p></div>
+<p class="muted">Gráfico baseado nos registros de peso salvos neste aparelho.</p>
+</div>
+<div class="card">
+<h3>Últimos registros</h3>
+<div id="resumoRecente"></div>
+</div>
+<div class="card">
+<h3>Objetivo MZ</h3>
+<p>Treinar com consistência, acompanhar medidas e ajustar a estratégia de acordo com a evolução real.</p>
+<p class="gold">AÇO NA ALMA. DISCIPLINA NO TREINO.</p>
+</div>
+</section>
+
+<section id="treinos" class="hidden">
+<div class="card">
+<h2>Minha programação</h2>
+<label>Selecione o dia</label>
+<select id="dia" onchange="renderTreino()">
+<option>Segunda-feira</option><option>Terça-feira</option><option>Quarta-feira</option><option>Quinta-feira</option><option>Sexta-feira</option><option>Sábado</option><option>Domingo</option>
+</select>
+<div id="listaExercicios"></div>
+<div class="row">
+<button onclick="novoExercicio()">+ Adicionar exercício</button>
+<button onclick="registrarTreino()">Finalizar treino</button>
+</div>
+</div>
+<div class="card">
+<h3>Adicionar ou editar exercício</h3>
+<input type="hidden" id="editId">
+<label>Nome do exercício</label><input id="nome" placeholder="Ex.: Supino reto">
+<label>Séries</label><input id="series" type="number" min="1" value="3">
+<label>Repetições</label><input id="reps" placeholder="Ex.: 10 a 12">
+<label>Carga (kg)</label><input id="carga" type="number" step="0.5">
+<label>Observações</label><input id="obs" placeholder="Observações">
+<button style="width:100%;margin-top:15px" onclick="salvarExercicio()">Salvar exercício</button>
+</div>
+</section>
+
+<section id="historico" class="hidden">
+<div class="card"><h2>Histórico de treinos</h2><div id="listaHistorico"></div></div>
+</section>
+
+<section id="evolucao" class="hidden">
+<div class="card">
+<h2>Acompanhamento corporal</h2>
+<label>Data</label><input type="date" id="dataMedida">
+<label>Peso corporal (kg)</label><input type="number" id="peso" step="0.1" min="1">
+<label>Cintura (cm)</label><input type="number" id="cintura" step="0.1" min="1">
+<label>Peito (cm) — opcional</label><input type="number" id="peito" step="0.1">
+<label>Quadril (cm) — opcional</label><input type="number" id="quadril" step="0.1">
+<label>Braço (cm) — opcional</label><input type="number" id="braco" step="0.1">
+<label>Coxa (cm) — opcional</label><input type="number" id="coxa" step="0.1">
+<button style="width:100%;margin-top:15px" onclick="salvarMedida()">Registrar medidas</button>
+</div>
+<div class="card"><h3>Minha evolução</h3><div id="listaMedidas"></div></div>
+</section>
+
+<section id="fotos" class="hidden">
+<div class="card">
+<h2>Galeria de evolução</h2>
+<p>As fotografias ficam armazenadas neste navegador, no aparelho utilizado.</p>
+<label>Selecionar fotografia</label><input type="file" id="fotoArquivo" accept="image/*">
+<button style="width:100%;margin-top:15px" onclick="salvarFoto()">Salvar fotografia</button>
+<div id="galeria" style="margin-top:18px"></div>
+</div>
+</section>
+
+<section id="ia" class="hidden">
+<div class="card">
+<h2>MZ AI BODY SCANNER</h2>
+<p>Prepare seus dados e fotografias para acompanhar seus objetivos corporais.</p>
+<div class="notice"><strong>Estado da IA visual: aguardando conexão.</strong><br>As fotografias podem ser carregadas e visualizadas. A análise automática das imagens só será ativada quando conectarmos um serviço de IA por um servidor seguro. Nenhum resultado visual será inventado.</div>
+<label>Foto de frente</label><input type="file" id="fotoIA" accept="image/*" onchange="previewFotoIA(this,'previewIA')">
+<img id="previewIA" class="preview hidden" alt="Prévia da foto frontal">
+<label>Foto lateral</label><input type="file" id="fotoLateral" accept="image/*" onchange="previewFotoIA(this,'previewLateral')">
+<img id="previewLateral" class="preview hidden" alt="Prévia da foto lateral">
+<label style="display:flex;gap:9px;align-items:flex-start"><input type="checkbox" id="consentimentoIA" style="width:auto;margin-top:2px"> <span>Autorizo o uso das fotos selecionadas para uma futura análise corporal por IA quando a conexão for ativada. Sei que são imagens pessoais e posso removê-las antes do envio.</span></label>
+<hr>
+<h3>Seus dados</h3>
+<label>Idade</label><input type="number" id="idadeIA" min="14" placeholder="Sua idade">
+<label>Sexo (para estimativa energética)</label><select id="sexoIA"><option value="masculino">Masculino</option><option value="feminino">Feminino</option></select>
+<label>Altura (cm)</label><input type="number" id="alturaIA" min="100" placeholder="Ex.: 170">
+<label>Peso atual (kg)</label><input type="number" id="pesoIA" step="0.1" min="30" placeholder="Ex.: 80">
+<label>Cintura (cm) — opcional</label><input type="number" id="cinturaIA" step="0.1">
+<label>Nível de atividade</label><select id="atividadeIA"><option value="1.2">Sedentário</option><option value="1.375">Levemente ativo</option><option value="1.55" selected>Moderadamente ativo</option><option value="1.725">Muito ativo</option><option value="1.9">Extremamente ativo</option></select>
+<label>Objetivo principal</label><select id="objetivoIA"><option value="recomposicao">Recomposição corporal</option><option value="ganho">Ganhar massa muscular</option><option value="perda">Reduzir gordura corporal</option><option value="condicionamento">Condicionamento físico</option></select>
+<label>Experiência de treino</label><select id="experienciaIA"><option value="iniciante">Iniciante</option><option value="intermediario">Intermediário</option><option value="avancado">Avançado</option></select>
+<label>Regiões que deseja priorizar</label><input id="prioridadeIA" placeholder="Ex.: Peito, ombros, costas">
+<button style="width:100%;margin-top:20px" onclick="analisarCorpo()">GERAR MINHA AVALIAÇÃO INICIAL</button>
+</div>
+<div class="card hidden" id="resultadoIA"><h2>Seu plano MZ</h2><div id="conteudoIA"></div><button style="width:100%;margin-top:15px" onclick="salvarAnalise()">Salvar análise</button></div>
+<div class="card"><h3>Histórico de análises</h3><div id="historicoIA"></div></div>
+</section>
+
+<section id="backup" class="hidden">
+<div class="card">
+<h2>Segurança e backup</h2>
+<p>Faça cópias frequentes para proteger seus registros.</p>
+<button style="width:100%" onclick="exportarDados()">Baixar backup JSON</button>
+<label>Restaurar backup JSON</label><input type="file" id="arquivoBackup" accept=".json,application/json">
+<button style="width:100%;margin-top:12px" onclick="importarDados()">Restaurar dados</button>
+<p class="muted">O backup inclui treinos, histórico, medidas e análises. As fotos da galeria ficam no armazenamento local do navegador e não são incluídas neste arquivo JSON.</p>
+<div class="notice">Importante: os dados ficam neste aparelho/navegador. Limpar os dados do navegador ou trocar de aparelho pode removê-los. Guarde seu backup em local seguro.</div>
+</div>
+</section>
+</main>
+<footer>MZ SHAPE AI<br>DISCIPLINA • EVOLUÇÃO • RESULTADOS</footer>
+
+<script>
+"use strict";
+const chave="MZ_TREINO_INTELIGENTE_2"; // Mantida para preservar os dados da versão anterior.
+const dias=["Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado","Domingo"];
+const padrao={treinos:{},historico:[],medidas:[],fotos:[],analises:[]};
+function carregarDados(){
+  try{const salvo=JSON.parse(localStorage.getItem(chave)||"null");return salvo&&typeof salvo==="object"?{...padrao,...salvo}:structuredClone(padrao)}
+  catch(e){alert("Não foi possível ler os dados salvos. Faça uma cópia do armazenamento antes de continuar.");return structuredClone(padrao)}
+}
+let dados=carregarDados();
+["analises","fotos","medidas","historico"].forEach(k=>{if(!Array.isArray(dados[k]))dados[k]=[]});
+if(!dados.treinos||typeof dados.treinos!=="object")dados.treinos={};
+dias.forEach(d=>{if(!Array.isArray(dados.treinos[d]))dados.treinos[d]=[]});
+let abaAtual="inicio",pilhaAbas=[];
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function salvar(){try{localStorage.setItem(chave,JSON.stringify(dados));atualizarInicio()}catch(e){alert("Armazenamento cheio ou indisponível. Faça um backup e remova arquivos grandes.");}}
+function showTab(id,botao){
+  const sec=document.getElementById(id);if(!sec)return;
+  if(abaAtual!==id)pilhaAbas.push(abaAtual);
+  abaAtual=id;
+  document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+  sec.classList.remove("hidden");
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));
+  if(id==="treinos")renderTreino();if(id==="historico")renderHistorico();if(id==="evolucao")renderMedidas();if(id==="fotos")renderFotos();if(id==="ia")renderHistoricoIA();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function voltarAba(){const anterior=pilhaAbas.pop()||"inicio";abaAtual=anterior;document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));document.getElementById(anterior).classList.remove("hidden");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===anterior));}
+document.getElementById("entrarBtn").addEventListener("click",()=>document.getElementById("mz-entrada").remove());
+
+function renderTreino(){
+ const dia=document.getElementById("dia").value,lista=dados.treinos[dia]||[];
+ document.getElementById("listaExercicios").innerHTML=lista.map((e,i)=>`<div class="exercise"><strong>${esc(e.nome)}</strong><br><small>${esc(e.series)} séries • ${esc(e.reps)} repetições • ${esc(e.carga||0)} kg</small>${e.obs?`<p>${esc(e.obs)}</p>`:""}<div class="row"><button onclick="editarExercicio(${i})">Editar</button><button class="danger" onclick="excluirExercicio(${i})">Excluir</button></div></div>`).join("")||"<p>Nenhum exercício cadastrado neste dia.</p>";
+}
+function novoExercicio(){limparFormulario();document.getElementById("nome").focus()}
+function limparFormulario(){["editId","nome","reps","carga","obs"].forEach(id=>document.getElementById(id).value="");document.getElementById("series").value=3}
+function salvarExercicio(){
+ const dia=document.getElementById("dia").value,nome=document.getElementById("nome").value.trim(),series=document.getElementById("series").value,reps=document.getElementById("reps").value.trim(),carga=document.getElementById("carga").value,obs=document.getElementById("obs").value.trim(),id=document.getElementById("editId").value;
+ if(!nome){alert("Digite o nome do exercício.");return}const item={nome,series,reps,carga,obs};
+ if(id==="")dados.treinos[dia].push(item);else dados.treinos[dia][Number(id)]=item;
+ salvar();limparFormulario();renderTreino();alert("Exercício salvo!");
+}
+function editarExercicio(i){const e=dados.treinos[document.getElementById("dia").value][i];document.getElementById("editId").value=i;["nome","series","reps","carga","obs"].forEach(k=>document.getElementById(k).value=e[k]??"");document.getElementById("nome").scrollIntoView({behavior:"smooth"})}
+function excluirExercicio(i){if(!confirm("Excluir este exercício?"))return;dados.treinos[document.getElementById("dia").value].splice(i,1);salvar();renderTreino()}
+function registrarTreino(){const dia=document.getElementById("dia").value;if(!dados.treinos[dia]?.length){alert("Adicione exercícios antes de finalizar.");return}dados.historico.unshift({dia,data:new Date().toLocaleDateString("pt-BR"),exercicios:JSON.parse(JSON.stringify(dados.treinos[dia]))});salvar();alert("Treino registrado!");}
+function renderHistorico(){document.getElementById("listaHistorico").innerHTML=dados.historico.map((h,i)=>`<div class="exercise"><strong>${esc(h.dia)}</strong><br><small>${esc(h.data)}</small><p>${(h.exercicios||[]).map(e=>esc(e.nome)).join(", ")}</p><button class="danger" onclick="excluirHistorico(${i})">Excluir registro</button></div>`).join("")||"<p>Nenhum treino registrado.</p>"}
+function excluirHistorico(i){if(!confirm("Excluir este registro?"))return;dados.historico.splice(i,1);salvar();renderHistorico()}
+
+function salvarMedida(){
+ const item={data:document.getElementById("dataMedida").value||new Date().toISOString().slice(0,10)};
+ ["peso","cintura","peito","quadril","braco","coxa"].forEach(k=>item[k]=document.getElementById(k).value);
+ if(!item.peso&&!item.cintura&&!item.peito&&!item.quadril&&!item.braco&&!item.coxa){alert("Informe pelo menos uma medida.");return}
+ dados.medidas.unshift(item);salvar();renderMedidas();["peso","cintura","peito","quadril","braco","coxa"].forEach(k=>document.getElementById(k).value="");alert("Medidas registradas!");
+}
+function renderMedidas(){document.getElementById("listaMedidas").innerHTML=dados.medidas.map((m,i)=>`<div class="exercise"><strong>${esc(m.data)}</strong><br>${m.peso?`Peso: ${esc(m.peso)} kg<br>`:""}${m.cintura?`Cintura: ${esc(m.cintura)} cm<br>`:""}${m.peito?`Peito: ${esc(m.peito)} cm<br>`:""}${m.quadril?`Quadril: ${esc(m.quadril)} cm<br>`:""}${m.braco?`Braço: ${esc(m.braco)} cm<br>`:""}${m.coxa?`Coxa: ${esc(m.coxa)} cm<br>`:""}<button class="danger" onclick="excluirMedida(${i})">Excluir</button></div>`).join("")||"<p>Nenhuma medida registrada.</p>"}
+function excluirMedida(i){if(!confirm("Excluir medida?"))return;dados.medidas.splice(i,1);salvar();renderMedidas()}
+
+function abrirBanco(){return new Promise((resolve,reject)=>{if(!("indexedDB"in window)){reject(new Error("IndexedDB indisponível"));return}const req=indexedDB.open("MZ_FOTOS",1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains("fotos"))req.result.createObjectStore("fotos",{keyPath:"id",autoIncrement:true})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function salvarFoto(){const arquivo=document.getElementById("fotoArquivo").files[0];if(!arquivo){alert("Selecione uma foto.");return}if(!arquivo.type.startsWith("image/")){alert("Escolha um arquivo de imagem.");return}try{const db=await abrirBanco();const tx=db.transaction("fotos","readwrite");tx.objectStore("fotos").add({imagem:arquivo,data:new Date().toLocaleDateString("pt-BR")});tx.oncomplete=()=>{db.close();document.getElementById("fotoArquivo").value="";renderFotos();alert("Foto salva neste aparelho.")};tx.onerror=()=>{db.close();alert("Não foi possível salvar a foto.")}}catch(e){alert("Armazenamento de fotos indisponível neste navegador.")}}
+async function renderFotos(){try{const db=await abrirBanco();const tx=db.transaction("fotos","readonly");const req=tx.objectStore("fotos").getAll();req.onsuccess=()=>{const gal=document.getElementById("galeria");gal.querySelectorAll("img[data-url]").forEach(im=>URL.revokeObjectURL(im.dataset.url));gal.innerHTML=req.result.map(f=>{const url=URL.createObjectURL(f.imagem);return `<div class="exercise"><img data-url="${url}" src="${url}" style="width:100%;max-height:420px;object-fit:contain;border-radius:8px" alt="Foto de evolução"><p>${esc(f.data)}</p><button class="danger" onclick="excluirFoto(${f.id})">Excluir foto</button></div>`}).join("")||"<p>Nenhuma foto salva.</p>";db.close()};req.onerror=()=>db.close()}catch(e){document.getElementById("galeria").textContent="Não foi possível abrir a galeria neste navegador."}}
+async function excluirFoto(id){if(!confirm("Excluir fotografia?"))return;try{const db=await abrirBanco();const tx=db.transaction("fotos","readwrite");tx.objectStore("fotos").delete(id);tx.oncomplete=()=>{db.close();renderFotos()};tx.onerror=()=>{db.close();alert("Não foi possível excluir a foto.")}}catch(e){alert("Não foi possível acessar a galeria.")}}
+
+const urlsPreview=[];
+function previewFotoIA(input,id){const arquivo=input.files[0],img=document.getElementById(id);if(!arquivo){img.classList.add("hidden");return}if(!arquivo.type.startsWith("image/")){alert("Selecione uma imagem válida.");input.value="";return}if(arquivo.size>12*1024*1024){alert("Escolha uma imagem de até 12 MB.");input.value="";return}if(img.dataset.url)URL.revokeObjectURL(img.dataset.url);const url=URL.createObjectURL(arquivo);img.src=url;img.dataset.url=url;img.classList.remove("hidden")}
+function analisarCorpo(){
+ const idade=Number(document.getElementById("idadeIA").value),altura=Number(document.getElementById("alturaIA").value),peso=Number(document.getElementById("pesoIA").value),sexo=document.getElementById("sexoIA").value,atividade=Number(document.getElementById("atividadeIA").value),cintura=Number(document.getElementById("cinturaIA").value),objetivo=document.getElementById("objetivoIA").value,experiencia=document.getElementById("experienciaIA").value,prioridade=document.getElementById("prioridadeIA").value.trim();
+ if(!idade||!altura||!peso){alert("Preencha idade, altura e peso.");return}
+ if(idade<14||idade>100||altura<100||altura>250||peso<30||peso>350){alert("Confira idade, altura e peso.");return}
+ const h=altura/100,imc=peso/(h*h),tmb=10*peso+6.25*altura-5*idade+(sexo==="masculino"?5:-161),gasto=tmb*atividade;
+ let calorias=gasto,titulo,recomendacao,dieta;
+ if(objetivo==="ganho"){calorias=gasto+200;titulo="GANHO DE MASSA MUSCULAR";recomendacao="Priorize sobrecarga progressiva, técnica, recuperação e acompanhamento do peso e das medidas.";dieta="Superávit energético inicial moderado, proteína adequada e carboidratos para sustentar o treino."}
+ else if(objetivo==="perda"){calorias=gasto-300;titulo="REDUÇÃO DE GORDURA";recomendacao="Combine musculação, atividade aeróbica e déficit moderado, preservando força e recuperação.";dieta="Déficit moderado, proteínas adequadas, vegetais, fibras e alimentos que favoreçam saciedade."}
+ else if(objetivo==="condicionamento"){titulo="CONDICIONAMENTO FÍSICO";recomendacao="Combine musculação, cardio progressivo e recuperação, ajustando a intensidade à sua capacidade.";dieta="Alimentação equilibrada e energia suficiente para sustentar os exercícios."}
+ else{titulo="RECOMPOSIÇÃO CORPORAL";recomendacao="Combine musculação progressiva, controle alimentar, sono e acompanhamento da cintura e do peso.";dieta="Comece próximo da manutenção energética, com proteínas adequadas e ajuste conforme a evolução."}
+ const proteina=Math.round(peso*1.8),gordura=Math.round(peso*0.8),carbo=Math.max(0,Math.round((calorias-proteina*4-gordura*9)/4));
+ const treino=experiencia==="iniciante"?"3 dias de musculação por semana, exercícios básicos e progressão gradual.":experiencia==="intermediario"?"4 dias de musculação por semana, volume moderado e progressão planejada.":"4 a 6 dias por semana, volume individualizado, periodização e monitoramento da recuperação.";
+ const data={idade,altura,peso,sexo,cintura,objetivo,experiencia,prioridade,imc:Number(imc.toFixed(1)),tmb:Math.round(tmb),gasto:Math.round(gasto),calorias:Math.round(calorias),proteina,gordura,carbo,titulo,recomendacao,dieta,treino,data:new Date().toISOString()};
+ const fotoFrente=!!document.getElementById("fotoIA").files[0],fotoLado=!!document.getElementById("fotoLateral").files[0];
+ const resultado=document.getElementById("resultadoIA");resultado.classList.remove("hidden");
+ document.getElementById("conteudoIA").innerHTML=`<div class="result"><h3>${esc(titulo)}</h3><h3>Dados informados</h3>Peso: ${peso} kg<br>Altura: ${altura} cm<br>Idade: ${idade} anos<br>${cintura?`Cintura: ${cintura} cm<br>`:""}<h3>Indicadores estimados</h3>IMC: ${imc.toFixed(1)}<br><span class="muted">O IMC é um indicador geral e não diferencia massa muscular de gordura.</span><h3>Estimativa energética</h3>Metabolismo basal: ${Math.round(tmb)} kcal/dia<br>Gasto diário estimado: ${Math.round(gasto)} kcal/dia<br>Referência inicial: ${Math.round(calorias)} kcal/dia<h3>Macros de referência</h3>Proteínas: ${proteina} g/dia<br>Gorduras: ${gordura} g/dia<br>Carboidratos: ${carbo} g/dia<h3>Estratégia</h3>${esc(recomendacao)}<h3>Treino</h3>${esc(treino)}<h3>Alimentação</h3>${esc(dieta)}${prioridade?`<h3>Regiões prioritárias</h3>${esc(prioridade)}`:""}<h3>Fotos selecionadas</h3>Frontal: ${fotoFrente?"carregada":"não enviada"}<br>Lateral: ${fotoLado?"carregada":"não enviada"}</div><div class="result"><strong class="gold">ANÁLISE VISUAL POR IA: AINDA NÃO CONECTADA</strong><br>Os cálculos acima usam somente os dados digitados. As fotografias não foram analisadas por IA. Quando o serviço seguro for conectado, esta área poderá receber a avaliação visual. Não é um diagnóstico médico nem uma medição precisa de gordura corporal.</div>`;
+ window.mzAnaliseAtual=data;resultado.scrollIntoView({behavior:"smooth"});
+}
+function salvarAnalise(){if(!window.mzAnaliseAtual){alert("Gere uma avaliação primeiro.");return}dados.analises.unshift({...window.mzAnaliseAtual,legado:false});salvar();renderHistoricoIA();alert("Avaliação salva no histórico.")}
+function renderHistoricoIA(){const el=document.getElementById("historicoIA");el.innerHTML=dados.analises.map((a,i)=>`<div class="exercise"><strong>${esc(a.data?new Date(a.data).toLocaleDateString("pt-BR"):a.data||"Registro anterior")}</strong><br>Peso: ${esc(a.peso??"--")} kg<br>Objetivo: ${esc(a.objetivo||"--")}<button style="width:100%;margin-top:10px" onclick="verAnalise(${i})">Ver avaliação</button><button class="danger" style="width:100%;margin-top:8px" onclick="excluirAnalise(${i})">Excluir</button></div>`).join("")||"<p>Nenhuma avaliação salva.</p>"}
+function verAnalise(i){const a=dados.analises[i];if(!a)return;const box=document.getElementById("resultadoIA");box.classList.remove("hidden");if(a.legado&&a.conteudo){document.getElementById("conteudoIA").textContent="Registro de avaliação da versão anterior. Para segurança, o conteúdo antigo foi preservado como texto e não executado como HTML:\n\n"+a.conteudo}else{document.getElementById("conteudoIA").innerHTML=`<div class="result"><h3>${esc(a.titulo||"Avaliação salva")}</h3>Peso: ${esc(a.peso)} kg<br>Altura: ${esc(a.altura)} cm<br>IMC estimado: ${esc(a.imc)}<br>Gasto estimado: ${esc(a.gasto)} kcal/dia<br>Referência calórica: ${esc(a.calorias)} kcal/dia<br>Proteínas: ${esc(a.proteina)} g<br>Gorduras: ${esc(a.gordura)} g<br>Carboidratos: ${esc(a.carbo)} g<h3>Estratégia</h3>${esc(a.recomendacao)}<h3>Treino</h3>${esc(a.treino)}<h3>Alimentação</h3>${esc(a.dieta)}</div><div class="notice">Esta avaliação foi calculada com os dados digitados; não houve análise visual da foto.</div>`}box.scrollIntoView({behavior:"smooth"})}
+function excluirAnalise(i){if(!confirm("Excluir esta avaliação?"))return;dados.analises.splice(i,1);salvar();renderHistoricoIA()}
+
+/* Integração futura: endpoint do servidor, nunca uma chave de API no HTML. */
+const MZ_AI_ENDPOINT=""; // Preencher somente quando o backend seguro estiver publicado.
+async function conectarAnaliseVisual(){
+ if(!MZ_AI_ENDPOINT){alert("A conexão com IA visual ainda não foi configurada. O aplicativo está preparado para receber o endpoint seguro.");return}
+ if(!document.getElementById("consentimentoIA").checked){alert("É necessário autorizar o envio das fotos.");return}
+ const frente=document.getElementById("fotoIA").files[0],lateral=document.getElementById("fotoLateral").files[0];
+ if(!frente){alert("Selecione a foto frontal.");return}
+ const form=new FormData();form.append("foto_frontal",frente);if(lateral)form.append("foto_lateral",lateral);
+ ["idadeIA","sexoIA","alturaIA","pesoIA","cinturaIA","atividadeIA","objetivoIA","experienciaIA","prioridadeIA"].forEach(id=>form.append(id,document.getElementById(id).value));
+ const resposta=await fetch(MZ_AI_ENDPOINT,{method:"POST",body:form});if(!resposta.ok)throw new Error("Falha na análise");return resposta.json();
+}
+
+function exportarDados(){const backup={...dados,backupVersao:2,exportadoEm:new Date().toISOString()};const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="MZ_SHAPE_AI_Backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+function importarDados(){const arquivo=document.getElementById("arquivoBackup").files[0];if(!arquivo){alert("Selecione um backup.");return}const leitor=new FileReader();leitor.onload=()=>{try{const novo=JSON.parse(leitor.result);if(!novo||typeof novo!=="object"||!novo.treinos||!Array.isArray(novo.historico)||!Array.isArray(novo.medidas))throw new Error("inválido");if(!confirm("Isso substituirá os dados atuais deste aplicativo. Continuar?"))return;const mesclado={...padrao,...novo};mesclado.analises=Array.isArray(novo.analises)?novo.analises:[];mesclado.fotos=Array.isArray(novo.fotos)?novo.fotos:[];dias.forEach(d=>{if(!Array.isArray(mesclado.treinos[d]))mesclado.treinos[d]=[]});dados=mesclado;salvar();renderTreino();renderHistorico();renderMedidas();renderHistoricoIA();alert("Backup restaurado. As fotos da galeria local não são restauradas pelo JSON.")}catch(e){alert("Arquivo de backup inválido ou incompatível.")}};leitor.readAsText(arquivo)}
+
+function atualizarInicio(){
+ document.getElementById("totalTreinos").textContent=dados.historico.length;
+ const ultima=dados.medidas.find(m=>m.peso);document.getElementById("pesoAtual").textContent=ultima?ultima.peso+" kg":"--";
+ document.getElementById("totalMedidas").textContent=dados.medidas.length;
+ document.getElementById("totalAnalises").textContent=dados.analises.length;
+ const registros=dados.medidas.filter(m=>Number(m.peso)>0).slice().reverse().slice(-8);
+ const graf=document.getElementById("graficoPeso");
+ if(!registros.length)graf.innerHTML='<p class="muted">Registre suas medidas para visualizar o gráfico.</p>';
+ else{const max=Math.max(...registros.map(m=>Number(m.peso))),min=Math.min(...registros.map(m=>Number(m.peso))),amplitude=max-min||1;graf.innerHTML=registros.map(m=>{const val=Number(m.peso),height=35+((val-min)/amplitude)*90;return `<div class="chart-col"><strong style="font-size:10px;color:#e6cf79">${esc(val)}</strong><div class="chart-bar" style="height:${height}px"></div><span class="chart-label">${esc(String(m.data||"").slice(5))}</span></div>`}).join("")}
+ const ultimoTreino=dados.historico[0],ultimaMedida=dados.medidas[0];
+ document.getElementById("resumoRecente").innerHTML=(ultimoTreino?`<p>Último treino: <strong>${esc(ultimoTreino.dia)}</strong> — ${esc(ultimoTreino.data)}</p>`:"<p>Nenhum treino registrado ainda.</p>")+(ultimaMedida?`<p>Última medida: <strong>${esc(ultimaMedida.data)}</strong> — peso ${esc(ultimaMedida.peso||"--")} kg, cintura ${esc(ultimaMedida.cintura||"--")} cm.</p>`:"");
+}
+document.getElementById("dataMedida").value=new Date().toISOString().slice(0,10);
+atualizarInicio();
+</script>
+</body>
+</html>
